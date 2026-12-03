@@ -672,7 +672,7 @@ export function isTrustedPeerActionAllowed(input: {
 	return input.hasClient && input.hasEndpoint && input.hasPeer && input.hasTrustLink;
 }
 
-function setHidden(element: { hidden: boolean }, hidden: boolean): void {
+function setHidden(element: HTMLElement, hidden: boolean): void {
 	element.hidden = hidden;
 }
 

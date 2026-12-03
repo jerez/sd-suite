@@ -246,7 +246,7 @@ installers remain ignored and must not be committed.
 ## Manual verification on macOS
 
 1. Install the assembled `.streamDeckPlugin` file on macOS 12 or later with
-   Stream Deck 6.9 or later.
+   Stream Deck 7.1 or later.
 2. Add both actions to separate encoder dials.
 3. For each action, rotate in both directions. Confirm that the carousel wraps
    and that the system default has not changed.
@@ -260,7 +260,7 @@ installers remain ignored and must not be committed.
 ## Manual verification on Windows
 
 1. Install the assembled `.streamDeckPlugin` file on 64-bit Windows 10 or later
-   with .NET Framework 4.7.2 or later and Stream Deck 6.9 or later.
+   with .NET Framework 4.7.2 or later and Stream Deck 7.1 or later.
 2. Repeat the rotate, push, touch, external-change, and timeout checks from the
    macOS procedure for both actions.
 3. After pushing, confirm in Windows sound settings that the selected endpoint

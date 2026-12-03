@@ -123,7 +123,9 @@ export abstract class CycleAudioDeviceAction extends SingletonAction<ActionSetti
 			}
 		} catch (error) {
 			streamDeck.logger.error("Error in onWillAppear:", error);
-			await ev.action.setTitle("Error");
+			if (isDialAction(ev.action)) {
+				await ev.action.setTitle("Error");
+			}
 		}
 	}
 

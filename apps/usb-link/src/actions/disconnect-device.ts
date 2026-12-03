@@ -23,7 +23,7 @@ export class DisconnectDevice extends SingletonAction<DeviceActionSettings> {
 	}
 
 	override async onSendToPlugin(ev: SendToPluginEvent<DeviceOptionsMessage, DeviceActionSettings>): Promise<void> {
-		const settings = await ev.action.getSettings<DeviceActionSettings>();
+		const settings = await ev.action.getSettings();
 		await sendDeviceOptions(ev.payload, "disconnect", settings.remoteServer);
 	}
 

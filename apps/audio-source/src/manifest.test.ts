@@ -11,8 +11,8 @@ describe("audio-source manifest", () => {
 		expect(manifest.$schema).toBe("https://schemas.elgato.com/streamdeck/plugins/manifest.json");
 		expect(manifest.UUID).toBe("dev.jerez.sds.audio-source");
 		expect(manifest.SDKVersion).toBe(3);
-		expect(manifest.Software.MinimumVersion).toBe("6.9");
-		expect(manifest.Nodejs.Version).toBe("20");
+		expect(manifest.Software.MinimumVersion).toBe("7.1");
+		expect(manifest.Nodejs.Version).toBe("24");
 		expect(manifest.OS).toEqual([
 			{ Platform: "mac", MinimumVersion: "12" },
 			{ Platform: "windows", MinimumVersion: "10" },

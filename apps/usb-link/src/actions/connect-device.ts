@@ -19,7 +19,7 @@ export class ConnectDevice extends SingletonAction<DeviceActionSettings> {
 	}
 
 	override async onSendToPlugin(ev: SendToPluginEvent<DeviceOptionsMessage, DeviceActionSettings>): Promise<void> {
-		const settings = await ev.action.getSettings<DeviceActionSettings>();
+		const settings = await ev.action.getSettings();
 		await sendDeviceOptions(ev.payload, "connect", settings.remoteServer);
 	}
 

@@ -5,7 +5,7 @@ default audio output or input device without opening system settings.
 
 ## Requirements
 
-- Stream Deck 6.9 or later
+- Stream Deck 7.1 or later
 - macOS 12 or later, or 64-bit Windows 10 or later
 - .NET Framework 4.7.2 or later on Windows
 - An encoder-capable Stream Deck, such as Stream Deck+
@@ -62,7 +62,7 @@ dials through a native device-change watcher.
 
 | Symptom                                    | Check                                                                                                                               |
 | ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------- |
-| The action is missing                      | Confirm that Stream Deck is 6.9 or later and that you are assigning it to an encoder, not a key.                                    |
+| The action is missing                      | Confirm that Stream Deck is 7.1 or later and that you are assigning it to an encoder, not a key.                                    |
 | The dial shows `No Output` or `No Input`   | Confirm that the operating system detects an endpoint for that direction. Reconnect or enable the device, then re-open the action.  |
 | A push does not select the expected device | Rotate until the expected name is centered, then push before the 3.5-second preview timeout.                                        |
 | The dial shows `Error`                     | Restart Stream Deck once. If the log reports a native bridge launch error, reinstall the plugin so the compiled bridge is restored. |
