@@ -18,7 +18,7 @@ The migration intentionally changed the plugin UUID from
 
 | Component              | Minimum version                             |
 | ---------------------- | ------------------------------------------- |
-| Stream Deck            | 6.9                                         |
+| Stream Deck            | 7.1                                         |
 | macOS                  | 12                                          |
 | Windows                | 64-bit Windows 10 or later                  |
 | .NET Framework         | 4.7.2 or later on Windows                   |

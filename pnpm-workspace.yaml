@@ -1,6 +1,9 @@
 packages:
   - "apps/*"
   - "packages/*"
+overrides:
+  "vite@7": "7.3.7"
+  "ws@8": "8.23.1"
 allowBuilds:
   esbuild: true
   msw: false

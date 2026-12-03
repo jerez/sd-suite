@@ -137,7 +137,7 @@ export class ExecuteRemoteAction extends SingletonAction<ExecuteRemoteActionSett
 	): Promise<void> {
 		const result = await handleExecuteRemoteActionPropertyInspectorMessage(ev.payload, {
 			createPeerClient: this.#createPeerClient,
-			getActionSettings: () => ev.action.getSettings<ExecuteRemoteActionSettings>(),
+			getActionSettings: () => ev.action.getSettings(),
 			getGlobalSettings: () => streamDeck.settings.getGlobalSettings<ControlMeshSettings>(),
 			resolvePeerConnection: (nodeId) => this.#runtime.resolvePeerConnection(nodeId),
 		});
