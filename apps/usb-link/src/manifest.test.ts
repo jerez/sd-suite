@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import url from "node:url";
+import { inflateSync } from "node:zlib";
 import { describe, expect, it } from "vitest";
 
 const dirname = path.dirname(url.fileURLToPath(import.meta.url));
@@ -106,7 +107,10 @@ describe("USB Link manifest", () => {
 			"imgs/plugin/marketplace.png",
 			"imgs/plugin/marketplace@2x.png",
 		]) {
-			expect(readPngColorType(path.join(pluginPath, pngPath))).toBe(6);
+			const filePath = path.join(pluginPath, pngPath);
+
+			expect(readPngColorType(filePath)).toBe(6);
+			expect(readPngTopLeftAlpha(filePath)).toBe(0);
 		}
 	});
 });
@@ -115,4 +119,22 @@ function readPngColorType(filePath: string): number {
 	const png = readFileSync(filePath);
 
 	return png[25] ?? -1;
+}
+
+function readPngTopLeftAlpha(filePath: string): number {
+	const png = readFileSync(filePath);
+	const idatChunks: Buffer[] = [];
+
+	for (let offset = 8; offset < png.length;) {
+		const length = png.readUInt32BE(offset);
+		const type = png.toString("ascii", offset + 4, offset + 8);
+
+		if (type === "IDAT") {
+			idatChunks.push(png.subarray(offset + 8, offset + 8 + length));
+		}
+
+		offset += length + 12;
+	}
+
+	return inflateSync(Buffer.concat(idatChunks))[4] ?? -1;
 }
